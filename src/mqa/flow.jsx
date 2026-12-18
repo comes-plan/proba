@@ -1176,14 +1176,14 @@ export function MqaDashboardScreen({ nav }) {
   const [msg, flash] = useToast();
   const iso = (d) => { const z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); };
   const [today] = useState(() => iso(new Date()));
-  const [defFrom] = useState(() => { const d = new Date(); d.setMonth(d.getMonth() - 6); return iso(d); });
+  const [defFrom] = useState(() => { const d = new Date(); d.setMonth(d.getMonth() - 12); return iso(d); });
   /* 기능 · 성능 전환 — 두 목적의 계획이 모두 있을 때만 보인다. 한쪽만 있으면 그쪽으로 고정 */
   const hasFn = mqaPlans.some((p) => p.purpose !== "성능"), hasPerf = mqaPlans.some((p) => p.purpose === "성능");
   const [purF, setPurF] = useState(() => (hasFn || !hasPerf ? "기능" : "성능"));
   const [planF, setPlanF] = useState("전체");
   const [from, setFrom] = useState(defFrom); const [to, setTo] = useState(today);
-  const minFromOf = (t) => { const d = new Date(t); d.setMonth(d.getMonth() - 6); return iso(d); };
-  const setRange = (nf, nt) => { if (nf > nt) nf = nt; const mf = minFromOf(nt); if (nf < mf) { nf = mf; flash("기간은 최대 6개월까지 지정할 수 있습니다"); } setFrom(nf); setTo(nt); };
+  const minFromOf = (t) => { const d = new Date(t); d.setMonth(d.getMonth() - 12); return iso(d); };
+  const setRange = (nf, nt) => { if (nf > nt) nf = nt; const mf = minFromOf(nt); if (nf < mf) { nf = mf; flash("기간은 최대 1년까지 지정할 수 있습니다"); } setFrom(nf); setTo(nt); };
   const dOf = (r) => String(r.startedAt || "").slice(0, 10);
   const scoped = mqaRuns.filter((r) => (planF === "전체" || r.planId === planF) && dOf(r) >= from && dOf(r) <= to);
   const done = completed(scoped); const full = done.filter((r) => !r.partial);

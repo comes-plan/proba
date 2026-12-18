@@ -17,12 +17,12 @@ export function FqaDashboardScreen({ nav }) {
   const [msg, flash] = useToast();
   const toISO = (d) => { const z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); };
   const [today] = useState(() => toISO(new Date()));
-  const [defFrom] = useState(() => { const d = new Date(); d.setMonth(d.getMonth() - 6); return toISO(d); });
+  const [defFrom] = useState(() => { const d = new Date(); d.setMonth(d.getMonth() - 12); return toISO(d); });
   const [planF, setPlanF] = useState("전체");
   const [from, setFrom] = useState(defFrom);
   const [to, setTo] = useState(today);
-  const minFromOf = (t) => { const d = new Date(t); d.setMonth(d.getMonth() - 6); return toISO(d); };
-  const setRange = (nf, nt) => { if (nf > nt) nf = nt; const mf = minFromOf(nt); if (nf < mf) { nf = mf; flash("기간은 최대 6개월까지 지정할 수 있습니다"); } setFrom(nf); setTo(nt); };
+  const minFromOf = (t) => { const d = new Date(t); d.setMonth(d.getMonth() - 12); return toISO(d); };
+  const setRange = (nf, nt) => { if (nf > nt) nf = nt; const mf = minFromOf(nt); if (nf < mf) { nf = mf; flash("기간은 최대 1년까지 지정할 수 있습니다"); } setFrom(nf); setTo(nt); };
   const dOf = (r) => String(r.startedAt || r.endedAt || "").slice(0, 10);
   const inPlan = (r) => planF === "전체" || r.planId === planF;
   const inPeriod = (r) => { const ds = dOf(r); if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return true; return ds >= from && ds <= to; };
